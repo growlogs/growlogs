@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Growlogs Admin-Dashboard</title>
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <script src="scripts/dashboard.js" defer></script>
+</head>
+<body>
+  <h2>🌿 Growlogs Admin-Dashboard</h2>
+
+  <!-- 🔐 Logout -->
+  <div class="logout-container">
+    <button onclick="logout()" class="icon-button">
+      <svg class="icon"><use href="#icon-logout" /></svg>
+      <span>Logout</span>
+    </button>
+  </div>
+
+  <!-- 🧭 Tabs -->
+  <div class="tab-bar">
+    <button class="tab-btn" onclick="showTab('strainsTab')">
+      <svg class="icon"><use href="#icon-list"></use></svg>
+      <span>Sorten</span>
+    </button>
+
+    <button class="tab-btn" onclick="openStrainModal()">
+      <svg class="icon"><use href="#icon-plus"></use></svg>
+      <span>Neue Sorte</span>
+    </button>
+
+    <button class="tab-btn" onclick="showTab('usersTab')">
+      <svg class="icon"><use href="#icon-user"></use></svg>
+      <span>Benutzer</span>
+    </button>
+  </div>
+
+  <!-- 🗑️ Löschen-Bestätigen Modal -->
+  <div id="confirmDeleteModal" class="modal">
+    <div class="modal-content delete-overlay">
+      <span class="close" onclick="closeConfirmDeleteModal()">&times;</span>
+      <h3>🗑️ Wirklich löschen?</h3>
+      <p id="confirmDeleteText">Möchtest du diese Sorte wirklich löschen?</p>
+      <div class="strain-footer">
+        <button id="confirmDeleteYes">Ja – löschen</button>
+        <button onclick="closeConfirmDeleteModal()">Nein – abbrechen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ➕ Neue Sorte Modal -->
+  <div id="strainModal" class="modal">
+    <div class="modal-content">
+      <div class="strain-modal-layout">
+        <!-- 🔹 Formular -->
+        <div class="strain-form">
+          <span class="close" onclick="closeStrainModal()">&times;</span>
+          <h3>➕ Neue Sorte einfügen</h3>
+          <input type="text" id="modal-name" placeholder="Name">
+          <input type="number" id="modal-flowering" placeholder="Blütezeit (Tage)">
+          <input type="text" id="modal-indica" placeholder="Indica (%)">
+          <input type="text" id="modal-sativa" placeholder="Sativa (%)">
+          <input type="text" id="modal-thc" placeholder="THC-Gehalt">
+          <input type="text" id="modal-cbd" placeholder="CBD-Gehalt">
+          <input type="text" id="modal-floweringIndoor" placeholder="Blüte Indoor">
+          <input type="text" id="modal-effects" placeholder="Wirkung (komma-getrennt)">
+          <input type="text" id="modal-flavors" placeholder="Geschmack (komma-getrennt)">
+          <input type="text" id="modal-notes" placeholder="Notizen">
+          <p id="modal-status"></p>
+        </div>
+
+        <!-- 🔸 Vorschau -->
+        <div class="strain-preview">
+          <div id="strainPreview" class="strain glass-preview"></div>
+          <!-- Button wird per JS hinzugefügt -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🌱 Sortenübersicht -->
+  <div id="strainsTab" class="tabContent activeTab">
+    <h3>🌿 Sortenübersicht</h3>
+    <input type="text" id="strainSearch" placeholder="🔍 Sorte suchen..." oninput="filterStrains()" />
+    <div id="strains">
+      <div id="strain-loader" class="loader" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- 👤 Benutzerverwaltung -->
+  <div id="usersTab" class="tabContent">
+    <h3>🧑‍💼 Benutzerverwaltung</h3>
+    <div id="users">
+      <div id="user-loader" class="loader" style="display: none;"></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<div class="strain-modal-layout">
+  <div class="strain-form">
+    <span class="close" onclick="closeStrainModal()">&times;</span>
+    <h3>➕ Neue Sorte einfügen</h3>
+    <div id="strain-loader" class="loader" style="display: none;"></div>
+
+    <input type="text" id="modal-name" placeholder="Name">
+    <input type="number" id="modal-flowering" placeholder="Blütezeit (Tage)">
+    <input type="text" id="modal-indica" placeholder="Indica (%)">
+    <input type="text" id="modal-sativa" placeholder="Sativa (%)">
+    <input type="text" id="modal-thc" placeholder="THC-Gehalt">
+    <input type="text" id="modal-cbd" placeholder="CBD-Gehalt">
+    <input type="text" id="modal-effects" placeholder="Wirkung (komma-getrennt)">
+    <input type="text" id="modal-flavors" placeholder="Geschmack (komma-getrennt)">
+    <input type="text" id="modal-notes" placeholder="Notizen">
+  </div>
+
+  <div class="strain-preview">
+    <h4>🪴 Vorschau</h4>
+    <div id="strainPreview" class="strain"></div>
+  </div>
+</div>

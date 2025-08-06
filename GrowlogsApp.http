@@ -1,0 +1,6 @@
+@GrowlogsApp_HostAddress = http://localhost:5042
+
+GET {{GrowlogsApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

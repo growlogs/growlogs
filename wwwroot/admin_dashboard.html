@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <div style="display: none">
+    <!-- icons.html -->
+<div style="display: none">
+  <svg id="icon-login" viewBox="0 0 24 24">
+    <path d="M10 17l5-5-5-5v10z M4 4h10v2H6v12h8v2H4V4z" />
+  </svg>
+
+  <svg id="icon-logout" viewBox="0 0 24 24">
+    <path d="M14 7l-5 5 5 5V7z M20 4H10v2h10v12H10v2h10c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z" />
+  </svg>
+
+  <svg id="icon-toggle-down" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5H7z" />
+  </svg>
+
+  <svg id="icon-toggle-up" viewBox="0 0 24 24">
+    <path d="M7 14l5-5 5 5H7z" />
+  </svg>
+
+  <svg id="icon-edit" viewBox="0 0 24 24">
+    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z 
+             M20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 
+             1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" />
+  </svg>
+
+  <svg id="icon-delete" viewBox="0 0 24 24">
+    <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12z 
+             M19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+  </svg>
+
+  <svg id="icon-plus" viewBox="0 0 24 24">
+    <path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+  </svg>
+
+  <svg id="icon-user" viewBox="0 0 24 24">
+    <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 
+             2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
+  </svg>
+
+  <svg id="icon-list" viewBox="0 0 24 24">
+    <path d="M3 7h18v2H3V7zm0 4h18v2H3v-2zm0 4h18v2H3v-2z" />
+  </svg>
+
+  <svg id="icon-status-active" viewBox="0 0 24 24">
+    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+  </svg>
+
+  <svg id="icon-status-inactive" viewBox="0 0 24 24">
+    <path d="M19 13H5v-2h14v2z" />
+  </svg>
+
+  <svg id="icon-ban" viewBox="0 0 24 24">
+    <path d="M12 2C6.48 2 2 6.48 2 12c0 2.21.72 4.25 1.94 
+             5.94L17.94 3.94A9.931 9.931 0 0 0 12 2zm0 20c5.52 
+             0 10-4.48 10-10 0-2.21-.72-4.25-1.94-5.94L6.06 
+             20.06A9.931 9.931 0 0 0 12 22z" />
+  </svg>
+
+  <svg id="icon-search" viewBox="0 0 24 24">
+    <path d="M15.5 14h-.79l-.28-.27A6.471 
+             6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 
+             16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 
+             4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 
+             5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+  </svg>
+</div>
+</div>
+  <title>Growlogs Admin-Dashboard</title>
+  <style>
+  body {
+    font-family: sans-serif;
+    padding: 2rem;
+    background: radial-gradient(circle at top, #1e1e2f, #0f0f1a);
+    color: #f0f0f0;
+  }
+
+.search-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.filter-btn {
+  padding: 0.8rem 1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.filter-container {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 1rem;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  color: #fff;
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.hidden {
+  display: none;
+}
+
+
+.strain-modal-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+
+
+.glass-preview {
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.strain-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+
+
+.strain-form input[type="text"],
+.strain-form input[type="number"] {
+  font-size: 1rem;
+  padding: 0.8rem 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+.strain-preview {
+  flex: 1;
+  min-width: 300px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 1rem;
+  height: 100%;
+}
+
+.strain-preview-wrapper {
+  grid-column: 1 / -1;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 0;
+}
+
+#strainPreview {
+  display: none;
+  padding: 1rem;
+  background: #222;
+  max-height: 400px; /* oder höher */
+  overflow-y: auto;
+}
+
+
+#strainPreview.strain {
+  width: 100%;
+}
+
+
+.loader {
+  border: 4px solid rgba(255,255,255,0.2);
+  border-top: 4px solid #fff;
+    border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  animation: spin 0.8s linear infinite;
+  margin: 1rem auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+.logout-label {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.logout-container {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  z-index: 100;
+}
+
+  button, input {
+    margin: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    backdrop-filter: blur(5px);
+  }
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 0.4rem 0.8rem;
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.3s ease;
+}
+
+.icon-button:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+
+.tab-bar {
+  display: flex;
+  justify-content: space-around; /* 🔄 gleichmäßige Verteilung */
+  gap: 1rem;
+  padding: 0.5rem;
+  background: rgba(255,255,255,0.08); /* ☁️ heller Glas-Look */
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  margin-bottom: 2rem;
+}
+
+.tab-btn {
+  flex: 1; /* 📐 verteilt sich gleichmäßig */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  transition: background 0.3s ease;
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.tab-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  vertical-align: middle;
+  transition: transform 0.2s ease;
+  transform: scale(1); /* ❄️ Ruhiger Ausgangswert */
+}
+
+.tab-btn:hover .icon,
+button:hover .icon {
+  transform: scale(1.25); /* ✨ Nur beim Hover größer */
+}
+
+
+.modal-content.delete-overlay {
+  width: 320px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#confirmDeleteText {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #fff;
+}
+
+
+  .strain {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  .strain:hover {
+    transform: scale(1.01);
+  }
+
+.strain-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.strain-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.strain-actions button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.strain-actions button:hover {
+  transform: scale(1.2);
+}
+
+.toggle-arrow {
+  transition: transform 0.3s ease;
+}
+
+.toggle-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+  .details {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease;
+    opacity: 0;
+  }
+
+  .details.show {
+    max-height: 500px; /* hoch genug für Inhalt */
+    opacity: 1;
+    margin-top: 0.5rem;
+  }
+
+  .strain-content {
+  padding-bottom: 0.5rem;
+}
+
+.strain-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  z-index: 1;
+  position: relative;
+}
+
+  .tabContent { display: none; margin-top: 2rem; }
+  .activeTab { display: block; }
+
+  h2, h3 {
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+
+  .modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: rgba(255,255,255,0.08);
+  margin: 10% auto;
+  padding: 2rem;
+    width: 320px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  display: flex;
+  gap: 2em;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.close {
+  float: right;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #ccc;
+}
+
+.close:hover {
+  color: #fff;
+}
+
+#preview-save-btn {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+
+input[type="text"] {
+  padding: 0.8rem 1.2rem;
+  font-size: 1rem;
+  border: 2px solid #555;
+  background: #111;
+  color: #fff;
+  width: 100%;
+  max-width: 500px;
+}
+
+</style>
+
+</head>
+<body>
+  <h2>🌿 Growlogs Admin-Dashboard</h2>
+
+  <div class="logout-container">
+    <div id="token-expiry"></div>
+    <button onclick="logout()" class="icon-button">
+      <svg class="icon"><use href="#icon-logout" /></svg>
+      <span>Logout</span>
+    </button>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn" onclick="showTab('strainsTab')">
+      <svg class="icon"><use href="#icon-list"></use></svg>
+      <span>Sorten</span>
+    </button>
+
+    <button class="tab-btn" onclick="showTab('newStrainTab')">
+  <svg class="icon"><use href="#icon-plus"></use></svg>
+  <span>Neue Sorte</span>
+</button>
+
+
+    <button class="tab-btn" onclick="showTab('usersTab')">
+      <svg class="icon"><use href="#icon-user"></use></svg>
+      <span>Benutzer</span>
+    </button>
+  </div>
+
+    <div id="confirmDeleteModal" class="modal">
+  <div class="modal-content delete-overlay">
+    <span class="close" onclick="closeConfirmDeleteModal()">&times;</span>
+    <h3>🗑️ Wirklich löschen?</h3>
+    <p id="confirmDeleteText">Möchtest du diese Sorte wirklich löschen?</p>
+    <div class="strain-footer">
+      <button id="confirmDeleteYes">Ja</button>
+      <button onclick="closeConfirmDeleteModal()">Nein</button>
+    </div>
+  </div>
+</div>
+
+
+    <div id="strainsTab" class="tabContent">
+      <div id="strain-loader" class="loader" style="display: none;"></div>
+        <div class="search-bar-container">
+  <input type="text" id="strainSearchInput" placeholder="🔍 Sorte suchen..." class="search-input" />
+  <button id="filterToggleBtn" class="filter-btn">⚙️</button>
+</div>
+<div id="filterContainer" class="filter-container hidden">
+  <!-- Hier kommen deine Filteroptionen rein -->
+  <label>THC:
+<input type="number" id="filterMinTHC" min="0" max="50" placeholder="25" />
+  </label>
+
+  <form id="filterForm">
+  <fieldset>
+    <legend>Flavors auswählen:</legend>
+
+    <label>
+      <input type="checkbox" name="flavors" value="Süß"> Süß
+    </label>
+    <label>
+      <input type="checkbox" name="flavors" value="Fruchtig"> Fruchtig
+    </label>
+    <label>
+      <input type="checkbox" name="flavors" value="Zitrus"> Zitrus
+    </label>
+    <label>
+      <input type="checkbox" name="flavors" value="Erdig"> Erdig
+    </label>
+    <!-- Weitere Flavors ... -->
+  </fieldset>
+</form>
+
+
+  <!-- Du kannst beliebig weitere Felder ergänzen -->
+
+      </div>
+      <div id="strainCards"></div>
+    </div>
+  </div>
+
+  <div id="usersTab" class="tabContent">
+    <div id="users">
+      <div id="user-loader" class="loader" style="display: none;"></div>
+    </div>
+  </div>
+
+<div id="newStrainTab" class="tabContent">
+  <h3>➕ Neue Sorte einfügen</h3>
+  <div class="strain-modal-layout">
+  <!-- Gruppe 1 -->
+  <div class="strain-form">
+    <input type="text" id="modal-name" placeholder="Name">
+    <input type="number" id="modal-flowering" placeholder="Blütezeit (Tage)">
+    <input type="text" id="modal-indica" placeholder="Indica (%)">
+  </div>
+  
+  <!-- Gruppe 2 -->
+  <div class="strain-form">
+    <input type="text" id="modal-sativa" placeholder="Sativa (%)">
+    <input type="text" id="modal-thc" placeholder="THC-Gehalt">
+    <input type="text" id="modal-cbd" placeholder="CBD-Gehalt">
+  </div>
+
+  <!-- Gruppe 3 -->
+  <div class="strain-form">
+    <input type="text" id="modal-effects" placeholder="Wirkung (komma-getrennt)">
+    <input type="text" id="modal-flavors" placeholder="Geschmack (komma-getrennt)">
+    <input type="text" id="modal-notes" placeholder="Notizen">
+  </div>
+  <div class="strain-preview-wrapper">
+    <div id="strainPreview" class="strain glass-preview" style="display: none;"></div>
+    <div class="strain-footer">
+      <p id="modal-status"></p>
+  </div>
+</div>
+  </div>
+</div>
+
+
+  <script defer>
+    const token = localStorage.getItem("token");
+
+function showTab(id) {
+  document.querySelectorAll(".tabContent").forEach(tab =>
+    tab.classList.remove("activeTab")
+  );
+
+  const tabElement = document.getElementById(id);
+  if (tabElement) {
+    tabElement.classList.add("activeTab");
+  } else {
+    console.warn(`⚠️ Tab mit ID "${id}" nicht gefunden.`);
+  }
+}
+
+
+    function openStrainModal() {
+      document.getElementById("strainModal").style.display = "block";
+    }
+
+    function closeStrainModel() {
+  const modal = document.getElementById("strainModal");
+  if (modal) {
+    modal.style.display = "none";
+  }
+}
+
+function submitStrain() {
+  const name = document.getElementById("modal-name").value;
+  const floweringTimeDays = +document.getElementById("modal-flowering").value || 0;
+  const indicaRatio = +document.getElementById("modal-indica").value || 0;
+  const sativaRatio = +document.getElementById("modal-sativa").value || 0;
+  const thc = +document.getElementById("modal-thc").value || 0;
+  const cbd = +document.getElementById("modal-cbd").value || 0;
+  const effects = document.getElementById("modal-effects").value.split(",").map(e => e.trim()).filter(e => e);
+  const flavors = document.getElementById("modal-flavors").value.split(",").map(f => f.trim()).filter(f => f);
+  const notes = document.getElementById("modal-notes").value;
+
+  const body = {
+    name,
+    floweringTimeDays,
+    indicaRatio,
+    sativaRatio,
+    thc,
+    cbd,
+    effects,
+    flavors,
+    notes
+  };
+
+  fetch("/strains", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(body)
+  })
+  .then(async res => {
+    if (res.status === 409) {
+      const msg = (await res.json()).Message;
+      document.getElementById("modal-status").textContent = `⚠️ ${msg}`;
+      return;
+    }
+
+    if (!res.ok) throw new Error("Speichern fehlgeschlagen");
+
+    document.getElementById("modal-status").textContent = "✅ Sorte erfolgreich gespeichert!";
+
+    // Felder & Vorschau zurücksetzen
+    document.getElementById("modal-name").value = "";
+    document.getElementById("modal-flowering").value = "";
+    document.getElementById("modal-indica").value = "";
+    document.getElementById("modal-sativa").value = "";
+    document.getElementById("modal-thc").value = "";
+    document.getElementById("modal-cbd").value = "";
+    document.getElementById("modal-effects").value = "";
+    document.getElementById("modal-flavors").value = "";
+    document.getElementById("modal-notes").value = "";
+
+    const preview = document.getElementById("strainPreview");
+    if (preview) {
+      preview.style.display = "none";
+      preview.innerHTML = "";
+    }
+
+    closeStrainModel();
+    reloadAllStrains();
+  })
+  .catch(err => {
+    document.getElementById("modal-status").textContent = `⚠️ Fehler: ${err.message}`;
+  });
+}
+
+
+function loadStrains(data) {
+  const strains = data ?? []; // Falls kein Array übergeben wurde → leere Liste
+
+  const container = document.getElementById("strainCards");
+  if (!container) {
+    console.warn("⚠️ strainCards-Container nicht gefunden.");
+    return;
+  }
+
+  if (strains.length === 0) {
+    container.innerHTML = `<div class="no-results">⚠️ Keine Sorten gefunden</div>`;
+    return;
+  }
+
+  container.innerHTML = strains.map(s => `
+    <div class="strain">
+      <div class="strain-header" onclick="toggleDetails('${s.id}')">
+        <strong>${s.name}</strong>
+        <svg class="icon toggle-arrow" id="arrow-${s.id}">
+          <use href="#icon-toggle-down"></use>
+        </svg>
+      </div>
+      <div id="details-${s.id}" class="details">
+        <div><em>Blütezeit:</em> ${s.floweringTimeDays} Tage</div>
+        <div><em>Indica/Sativa:</em> ${s.indicaRatio}/${s.sativaRatio}</div>
+        <div><em>THC:</em> ${s.thc} – <em>CBD:</em> ${s.cbd}</div>
+        ${s.effects?.length ? `<div><em>Wirkung:</em> ${s.effects.join(", ")}</div>` : ""}
+        ${s.flavors?.length ? `<div><em>Geschmack:</em> ${s.flavors.join(", ")}</div>` : ""}
+        <div><em>Notizen:</em> ${s.notes}</div>
+        <div class="strain-footer">
+          <button onclick="editStrain('${s.id}')">✏️ Bearbeiten</button>
+          <button onclick="deleteStrain('${s.id}')">🗑️ Löschen</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+
+
+
+function loadUserStrains() {
+  fetch("/strains/mine", {
+  headers: { "Authorization": `Bearer ${token}` }
+})
+.then(async res => {
+  if (!res.ok) {
+    const text = await res.text(); // liest HTML statt JSON
+    console.error("❌ HTTP " + res.status + ": " + text);
+    return;
+  }
+
+  const data = await res.json();
+  reloadAllStrains();
+})
+.catch(err => {
+  console.error("❌ Fehler beim Laden eigener Sorten:", err);
+});
+
+}
+
+function applyLiveFilter() {
+  const thcInput = document.getElementById("filterMinTHC");
+  const minTHC = thcInput ? parseFloat(thcInput.value) || 0 : 0;
+
+  const selectedFlavors = [...document.querySelectorAll("input[name='flavors']:checked")]
+    .map(cb => cb.value);
+
+  const filters = {
+    minTHC,
+    flavors: selectedFlavors,
+    onlyMine: false // Optional: true, wenn du nur eigene anzeigen willst
+  };
+
+  fetch("/strains/filter", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}` // falls nötig
+    },
+    body: JSON.stringify(filters)
+  })
+  .then(async res => {
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error("❌ Filter-Request failed:", res.status, errText);
+      return;
+    }
+
+    const filteredStrains = await res.json();
+    loadStrains(filteredStrains); // hier zeigst du sie im UI
+  })
+  .catch(err => console.error("❌ Filter error:", err));
+}
+
+
+function deleteStrain(id) {
+  const strainEl = document.querySelector(`#details-${id}`)?.parentElement;
+  const name = strainEl?.querySelector("strong")?.textContent || "diese Sorte";
+  strainToDeleteId = id;
+
+  document.getElementById("confirmDeleteText").textContent = `Möchtest du "${name}" wirklich löschen?`;
+  document.getElementById("confirmDeleteModal").style.display = "block";
+}
+
+function closeConfirmDeleteModal() {
+  document.getElementById("confirmDeleteModal").style.display = "none";
+  strainToDeleteId = null;
+}
+
+function confirmDelete() {
+  if (!strainToDeleteId || isDeleting) return;
+  isDeleting = true;
+
+  fetch(`/strains/${strainToDeleteId}`, {
+    method: "DELETE",
+    headers: { "Authorization": `Bearer ${token}` }
+  })
+  .then(res => {
+    if (!res.ok) throw new Error("Fehler beim Löschen");
+    closeConfirmDeleteModal();
+    reloadAllStrains();
+  })
+  .catch(err => alert("⚠️ " + err.message))
+  .finally(() => {
+    isDeleting = false;
+  });
+}
+
+
+document.getElementById("confirmDeleteYes").addEventListener("click", confirmDelete);
+
+    async function editStrain(id) {
+      const name = prompt("Neuer Name:");
+      const genetics = prompt("Neue Genetik:");
+      const flowering = prompt("Neue Blütezeit:");
+      const notes = prompt("Neue Notizen:");
+      const floweringTimeDays = parseInt(flowering);
+
+      const res = await fetch(`/strains/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ name, genetics, floweringTimeDays, notes })
+      });
+
+      if (res.ok) reloadAllStrains();
+      else alert("❌ Bearbeiten fehlgeschlagen");
+    }
+
+    function toggleDetails(id) {
+      const el = document.getElementById(`details-${id}`);
+      const arrow = document.getElementById(`arrow-${id}`);
+      const show = el.classList.toggle("show");
+      arrow.innerHTML = show
+        ? '<use href="#icon-toggle-up"></use>'
+        : '<use href="#icon-toggle-down"></use>';
+    }
+
+    function filterStrains() {
+      const search = document.getElementById("strainSearch").value.toLowerCase();
+      document.querySelectorAll(".strain").forEach(el => {
+        const text = el.textContent.toLowerCase();
+        el.style.display = text.includes(search) ? "block" : "none";
+      });
+    }
+
+    async function loadUsers() {
+      if (!token) {
+      location.href = "login.html";
+      return;
+    }
+
+document.getElementById("filterToggleBtn").addEventListener("click", () => {
+  const filterBox = document.getElementById("filterContainer");
+  filterBox.classList.toggle("hidden");
+});
+
+
+
+  const loader = document.getElementById("user-loader");
+  const usersContainer = document.getElementById("users");
+  loader.style.display = "block";
+
+  try {
+    const res = await fetch("/users", {
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+
+    const contentType = res.headers.get("content-type") || "";
+    loader.style.display = "none";
+
+    // Prüfen, ob wirklich JSON geliefert wurde
+    if (!contentType.includes("application/json")) {
+      usersContainer.innerHTML = `
+        <div class="strain user">⚠️ Unerwartete Antwort vom Server. Bitte eingeloggt sein oder die Route prüfen.</div>`;
+      console.warn("Unerwartete Antwort:", await res.text());
+      return;
+    }
+
+    // Jetzt sicher parsen
+    const data = await res.json();
+
+    usersContainer.innerHTML = `
+  <div class="search-bar">
+    <input type="text" id="userSearch" placeholder="🔍 Benutzer suchen..." oninput="filterUsers()" />
+  </div>
+  <div id="user-loader" class="loader" style="display: none;"></div>
+  ${data.map(u => `
+    <div class="strain user">
+      <div class="strain-header" onclick="toggleDetails('user-${u.id}')">
+        <strong>${u.username}</strong>
+        <svg class="icon toggle-arrow" id="arrow-user-${u.id}">
+          <use href="#icon-toggle-down"></use>
+        </svg>
+      </div>
+      <div id="details-user-${u.id}" class="details">
+        <div><em>Rolle:</em> ${u.role}</div>
+        <div><em>Zugriffsstatus:</em> ${u.isBanned ? "🚫 Gesperrt" : "✅ Freigeschaltet"}</div>
+        <div><em>E-Mail:</em> ${u.email}</div>
+        <div class="strain-footer">
+          <button onclick="toggleRole('${u.id}', '${u.role}')">
+            🔁 Rolle ändern
+          </button>
+          <button onclick="toggleBan('${u.id}', ${u.isBanned})">
+            ${u.isBanned ? "✔️ Entsperren" : "🚫 Sperren"}
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("")}
+`;
+
+  } catch (err) {
+    loader.style.display = "none";
+    usersContainer.innerHTML = `
+      <div class="strain user">⚠️ Fehler: ${err.message}</div>`;
+    console.error("Fehler in loadUsers():", err);
+  }
+}
+
+    async function toggleBan(id, isBanned) {
+            const res = await fetch(`/users/${id}/ban`, {
+        method: "PUT",
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      if (res.ok) {
+        loadUsers();
+      } else {
+        alert("❌ Benutzeraktualisierung fehlgeschlagen");
+      }
+    }
+
+    async function toggleRole(id, currentRole) {
+  const newRole = currentRole === "Admin" ? "User" : "Admin";
+
+  const res = await fetch(`/users/${id}/role`, {
+    method: "PATCH",
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ role: newRole })
+  });
+
+  if (res.ok) {
+    loadUsers(); // 🔄 Aktualisiere die UI
+  } else {
+    alert("⚠️ Rollenwechsel fehlgeschlagen");
+  }
+}
+
+    function filterUsers() {
+      const search = document.getElementById("userSearch").value.toLowerCase();
+      const items = document.querySelectorAll(".user");
+
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(search) ? "block" : "none";
+      });
+    }
+
+    function logout() {
+      localStorage.removeItem("token");
+      location.href = "login.html";
+    }
+
+    document.getElementById("modal-indica").addEventListener("input", () => {
+  const indica = parseInt(document.getElementById("modal-indica").value);
+  const sativaField = document.getElementById("modal-sativa");
+
+  if (!isNaN(indica) && indica >= 0 && indica <= 100) {
+    sativaField.value = (100 - indica).toString();
+  } else {
+    sativaField.value = "";
+  }
+});
+
+document.getElementById("modal-sativa").addEventListener("input", () => {
+  const sativa = parseInt(document.getElementById("modal-sativa").value);
+  const indicaField = document.getElementById("modal-indica");
+
+  if (!isNaN(sativa) && sativa >= 0 && sativa <= 100) {
+    indicaField.value = (100 - sativa).toString();
+  } else {
+    indicaField.value = "";
+  }
+});
+
+function updateStrainPreview() {
+
+  const name = document.getElementById("modal-name").value;
+  const flowering = document.getElementById("modal-flowering").value;
+  const indica = document.getElementById("modal-indica").value;
+  const sativa = document.getElementById("modal-sativa").value;
+  const thc = document.getElementById("modal-thc").value;
+  const cbd = document.getElementById("modal-cbd").value;
+  const effects = document.getElementById("modal-effects").value.split(",").map(e => e.trim()).filter(e => e);
+  const flavors = document.getElementById("modal-flavors").value.split(",").map(f => f.trim()).filter(f => f);
+  const notes = document.getElementById("modal-notes").value;
+
+const preview = document.getElementById("strainPreview");
+if (!preview) {
+  console.warn("strainPreview fehlt!");
+  document.getElementById("modal-status").textContent = "⚠️ Vorschau-Container nicht vorhanden.";
+  return;
+}
+
+  // 🎯 Jetzt prüfen, ob überhaupt Inhalt vorhanden ist
+  const isActive = name || flowering || indica || sativa || thc || cbd || notes || effects.length || flavors.length;
+
+  if (!isActive) {
+    try {
+  preview.style.display = "block";
+} catch (err) {
+  console.error("⚠️ Fehler beim style-Zugriff:", err);
+  document.getElementById("modal-status").textContent = `⚠️ Fehler: ${err.message}`;
+}
+  }
+  preview.style.display = "block";
+  preview.innerHTML = `
+    <div class="strain-header"><strong>${name || "Neuer Strain"}</strong></div>
+    <div class="details show">
+      <div><em>Blütezeit:</em> ${flowering || "?"} Tage</div>
+      <div><em>Indica/Sativa:</em> ${indica || "?"}/${sativa || "?"}</div>
+      <div><em>THC:</em> ${thc || "?"} – <em>CBD:</em> ${cbd || "?"}</div>
+      ${effects.length ? `<div><em>Wirkung:</em> ${effects.join(", ")}</div>` : ""}
+      ${flavors.length ? `<div><em>Geschmack:</em> ${flavors.join(", ")}</div>` : ""}
+      <div><em>Notizen:</em> ${notes || "–"}</div>
+      <div class="strain-footer">
+        <button id="preview-save-btn">✅ Speichern</button>
+      </div>
+    </div>
+  `;
+
+  const previewButton = document.querySelector("#preview-save-btn");
+  if (previewButton) {
+    previewButton.addEventListener("click", submitStrain);
+  }
+}
+
+[
+  "modal-name", "modal-flowering", "modal-indica", "modal-sativa",
+  "modal-thc", "modal-cbd",
+  "modal-effects", "modal-flavors", "modal-notes"
+].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("input", updateStrainPreview);
+});
+
+  window.addEventListener("DOMContentLoaded", () => {
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    if (!payload || !payload.sub || !payload.exp) throw new Error("Ungültiger Token");
+  } catch (err) {
+    alert("⚠️ Ungültiger oder abgelaufener Token. Bitte neu einloggen.");
+    window.location.href = "/login.html";
+  }
+});
+
+
+    window.addEventListener("DOMContentLoaded", () => {
+  const deleteBtn = document.getElementById("confirmDeleteYes");
+  if (deleteBtn) {
+    // Entfernt vorherige Listener, falls vorhanden
+    deleteBtn.replaceWith(deleteBtn.cloneNode(true));
+    const cleanBtn = document.getElementById("confirmDeleteYes");
+
+    cleanBtn.addEventListener("click", () => {
+      if (!strainToDeleteId) return;
+
+      fetch(`/strains/${strainToDeleteId}`, {
+        method: "DELETE",
+        headers: { "Authorization": `Bearer ${token}` }
+      })
+      .then(res => {
+        if (!res.ok) throw new Error("Fehler beim Löschen");
+        closeConfirmDeleteModal();
+        reloadAllStrains();
+      })
+      .catch(err => {
+        alert("⚠️ Fehler: " + err.message);
+      });
+    });
+  }
+});
+
+function reloadAllStrains() {
+  console.log("🔁 reloadAllStrains() aufgerufen");
+  fetch("/strains")
+    .then(res => res.json())
+    .then(data => loadStrains(data));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // THC-Feld
+  const thcInput = document.getElementById("filterMinTHC");
+  if (thcInput) {
+    thcInput.addEventListener("input", applyLiveFilter);
+  }
+
+  // Flavor-Checkboxen
+  document.querySelectorAll("input[name='flavors']").forEach(cb =>
+    cb.addEventListener("change", applyLiveFilter)
+  );
+
+  // Optional: Filterformular bei Submit
+  const form = document.getElementById("filterForm");
+  if (form) {
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      applyLiveFilter();
+    });
+  }
+
+  // Standard-Tab aktivieren
+  showTab("strainsTab");
+});
+
+
+window.addEventListener("error", function (e) {
+  const status = document.getElementById("modal-status");
+  if (status) {
+    status.textContent = `⚠️ JS-Fehler: ${e.message} @ ${e.filename}:${e.lineno}`;
+  }
+  console.error("JS Error:", e);
+});
+
+
+    // 🔃 Initialer Ladevorgang beim Seitenstart
+    reloadAllStrains();
+    loadUsers();
+  </script>
+</body>
+</html>

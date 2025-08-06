@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Growlogs Login</title>
+  <style>
+  body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #1e1e2f, #0f0f1a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  color: #fff;
+}
+
+.form-toggle {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.form-toggle button {
+  padding: 0.5rem 1rem;
+  background: #222;
+  border: 1px solid #444;
+  color: #fff;
+  cursor: pointer;
+}
+.form-toggle button:hover {
+  background: #333;
+}
+
+.login-error {
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  color: #ff8080;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+
+.login-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.login-container {
+  width: 320px;
+  padding: 2rem;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* ✅ Safari-Support */
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  text-align: center;
+  box-sizing: border-box; /* ✅ WICHTIG damit padding berücksichtigt wird! */
+}
+
+
+.login-container h2 {
+  margin-bottom: 1.5rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+.login-container input,
+.login-container button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box; /* ✅ Damit padding nicht überschrieben wird */
+  padding: 0.7rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+
+.login-container input::placeholder {
+  color: #ccc;
+}
+
+.login-container button:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+
+  button, input {
+    margin: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    border-radius: 6px;
+    backdrop-filter: blur(5px);
+  }
+
+  .strain {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  .strain:hover {
+    transform: scale(1.01);
+  }
+
+  .details {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease;
+    opacity: 0;
+  }
+
+  .details.show {
+    max-height: 500px; /* hoch genug für Inhalt */
+    opacity: 1;
+    margin-top: 0.5rem;
+  }
+
+  .tabContent { display: none; margin-top: 2rem; }
+  .activeTab { display: block; }
+
+  h2, h3 {
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+</style>
+
+</head>
+<body>
+
+  <div class="auth-wrapper">
+  <div class="form-toggle">
+    <button onclick="showLogin()">Login</button>
+    <button onclick="showRegister()">Registrieren</button>
+  </div>
+
+  <form id="login-form">
+    <h2>🔐 Login</h2>
+    <input type="text" id="login-username" placeholder="Benutzername" required />
+    <input type="password" id="login-password" placeholder="Passwort" required />
+    <button type="submit">Anmelden</button>
+  </form>
+
+  <form id="register-form" style="display: none;">
+    <h2>🆕 Registrierung</h2>
+    <input type="text" id="register-username" placeholder="Benutzername" required />
+    <input type="email" id="register-email" placeholder="E-Mail" required />
+    <input type="password" id="register-password" placeholder="Passwort" required />
+    <button type="submit">Registrieren</button>
+  </form>
+
+  <p id="auth-status"></p>
+</div>
+
+<script>
+function showLogin() {
+  document.getElementById("login-form").style.display = "block";
+  document.getElementById("register-form").style.display = "none";
+}
+
+function showRegister() {
+  document.getElementById("login-form").style.display = "none";
+  document.getElementById("register-form").style.display = "block";
+}
+
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const username = document.getElementById("login-username").value;
+  const password = document.getElementById("login-password").value;
+
+  const res = await fetch("/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password })
+  });
+
+  if (res.ok) {
+  const data = await res.json();
+  console.log("Login-Daten vom Server:", data); // 👈 Debug-Ausgabe
+
+  const token = data.token;
+localStorage.setItem("token", token);
+
+// JWT Payload extrahieren
+const payload = JSON.parse(atob(token.split('.')[1]));
+
+const user = {
+  id: payload.user_id, // ✅ das ist die GUID
+  username: payload.sub,
+  role: payload["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"]
+};
+
+localStorage.setItem("user", JSON.stringify(user));
+
+
+
+  location.href = user.role === "admin" ? "admin_dashboard.html" : "dashboard.html";
+  } else {
+    document.getElementById("auth-status").textContent = "❌ Login fehlgeschlagen";
+  }
+});
+
+
+document.getElementById("register-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const username = document.getElementById("register-username").value;
+  const email = document.getElementById("register-email").value;
+  const password = document.getElementById("register-password").value;
+
+  const res = await fetch("/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, email, password })
+  });
+
+  if (res.ok) {
+    document.getElementById("auth-status").textContent = "✅ Registrierung erfolgreich – jetzt einloggen";
+    showLogin();
+  } else {
+    document.getElementById("auth-status").textContent = "⚠️ Registrierung fehlgeschlagen";
+  }
+}
+);
+</script>
+
+
+</body>
+</html>
