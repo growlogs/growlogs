@@ -43,7 +43,7 @@ public class PlantsController : ControllerBase
             plant.Id, plant.Name, plant.Strain, plant.GerminationDate, plant.GrowSessionId));
     }
 
-    [HttpGet("user/{userId}/plants")]
+    [HttpGet("/api/user/{userId}/plants")]
 public async Task<ActionResult<IEnumerable<PlantReadDto>>> GetPlantsForUser(Guid userId)
 {
     var plants = await _db.Plants

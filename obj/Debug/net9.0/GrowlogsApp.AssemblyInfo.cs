@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GrowlogsApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0555001b4fbe7e324deb524570c25f3ac539677d")]
 [assembly: System.Reflection.AssemblyProductAttribute("GrowlogsApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GrowlogsApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

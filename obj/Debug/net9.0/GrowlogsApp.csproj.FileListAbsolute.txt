@@ -131,7 +131,6 @@ C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\rjsmcs
 C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\scopedcss\bundle\GrowlogsApp.styles.css
 C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\compressed\x4fdi39g0i-cs6f2geqnb.gz
 C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\compressed\gdknollcrn-4cap0fr3tx.gz
-C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\compressed\u5ymag8mly-6hvp4hbp2v.gz
 C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\compressed\7ifgc6b8u5-agtfjzrg17.gz
 C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\staticwebassets.build.json
 C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\staticwebassets.build.json.cache
@@ -143,3 +142,5 @@ C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\refint
 C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\GrowlogsApp.pdb
 C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\GrowlogsApp.genruntimeconfig.cache
 C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\ref\GrowlogsApp.dll
+C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\GrowlogsApp.sourcelink.json
+C:\Users\Rene\Documents\Development\Growlogs\GrowlogsApp\obj\Debug\net9.0\compressed\u5ymag8mly-7l3qphq9yg.gz

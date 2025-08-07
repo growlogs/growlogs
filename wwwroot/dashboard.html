@@ -28,7 +28,7 @@
 }
 
 
-    #newGrowModal {
+    #newGrowModal, #newPlantModal {
       position: fixed;
       top: 0;
       left: 0;
@@ -41,7 +41,7 @@
       align-items: center;
     }
 
-    #newGrowModal .modal-content {
+    #newGrowModal .modal-content, #newPlantModal .modal-content {
       background-color: #fff;
       padding: 2rem;
       border-radius: 8px;
@@ -50,12 +50,12 @@
       box-shadow: 0 0 10px rgba(0,0,0,0.3);
     }
 
-    #newGrowModal h2 {
+    #newGrowModal h2, #newPlantModal h2 {
       margin-top: 0;
     }
 
-    #newGrowModal input,
-    #newGrowModal button {
+    #newGrowModal input, #newPlantModal input,
+    #newGrowModal button, #newPlantModal button {
       display: block;
       width: 100%;
       margin-top: 1rem;
@@ -97,20 +97,20 @@
       margin: auto;
     }
 
-    .grow-cards {
+    .grow-cards, .plant-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 1rem;
     }
 
-    .grow-card {
+    .grow-card, .plant-card {
       background: white;
       border-radius: 8px;
       padding: 1rem;
       box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
 
-    .grow-card h3 {
+    .grow-card h3, .plant-card h3 {
       margin-top: 0;
       color: #2e7d32;
     }
@@ -153,9 +153,9 @@
     </div>
   </div>
 
-  <div id="plants-tab" class="tabContent">
+  <div id="plantsTab" class="tabContent">
   <h2>🪴 Meine Pflanzen</h2>
-  <div id="plant-list" onload="loadPlants()"></div>
+  <div id="plantCards" class="grow-cards"></div>
 </div>
 
 
@@ -171,9 +171,9 @@
         <label for="growName">Name des Grows:</label>
         <input type="text" id="growName" name="growName" required>
 
-        <label for="strainSearch">Strain:</label>
-        <input type="text" id="strainSearch" name="strainSearch" autocomplete="off" />
-        <ul id="strainSuggestions" class="suggestions"></ul>
+        <label for="plantSearch">Strain:</label>
+        <input type="text" id="plantSearch" name="plantSearch" autocomplete="off" />
+        <ul id="plantSuggestions" class="suggestions"></ul>
 
         <!-- Verstecktes Feld für die ID -->
         <input type="hidden" id="strainId" name="strainId" />
@@ -187,125 +187,41 @@
     </div>
   </div>
 
+
+    <div id="newPlantModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closePlantModal()">&times;</span>
+      <h2>Neue Pflanze anlegen</h2>
+      <form id="newPlantForm">
+        <label for="plantName">Name der Pflanze:</label>
+        <input type="text" id="plantName" name="plantName" required>
+
+        <label for="strainSearch">Strain:</label>
+        <input type="text" id="strainSearch" name="strainSearch" autocomplete="off" />
+        <ul id="strainSuggestions" class="suggestions"></ul>
+
+        <!-- Verstecktes Feld für die ID -->
+        <input type="hidden" id="strainId" name="strainId" />
+
+
+        <label for="startDate">Startdatum:</label>
+        <input type="date" id="startDate" name="startDate" required>
+
+        <button type="submit">Pflanze speichern</button>
+      </form>
+    </div>
+  </div>
+
+
+
   <script>
     function showTab(tabId) {
       document.querySelectorAll(".tabContent").forEach(tab => {
         tab.style.display = tab.id === tabId ? "block" : "none";
       });
+        if (tabId === "growsTab") loadUserGrows();
+        if (tabId === "plantsTab") loadPlants();
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-    async function loadUserGrows() {
-      const user = JSON.parse(localStorage.getItem("user"));
-      const token = localStorage.getItem("token");
-
-      console.log("User aus localStorage:", user);
-
-      if (!user || !token) {
-        console.warn("Kein Benutzer oder Token gefunden.");
-        return;
-      }
-
-      try {
-        const res = await fetch(`/grows/userid/${user.id}`, {
-  headers: {
-    "Authorization": `Bearer ${token}`
-  }
-});
-
-
-        const container = document.getElementById("growCards");
-
-        if (!res.ok || !res.headers.get("content-type")?.includes("application/json")) {
-          container.innerHTML = `<div class="no-grows">Fehler beim Laden der Grows.</div>`;
-          console.error("Serverantwort war kein JSON:", await res.text());
-          return;
-        }
-
-        const grows = await res.json();
-
-        if (grows.length === 0) {
-          container.innerHTML = `
-            <div class="no-grows">
-              Du hast aktuell keine laufenden Grows.<br><br>
-              <button class="action" onclick="openGrowModal()">➕ Neuen Grow anlegen</button>
-            </div>
-          `;
-          return;
-        }
-
-container.innerHTML = grows.map(g => {
-  const stats = getGrowStats(g.startDate);
-
-  return `
-    <div class="grow-card" data-id="${g.id}">
-      <h3>${g.name}</h3><button class="action" onclick="deleteGrow('${g.id}')">X - Löschen</button>
-      <p>🌱 Start: ${new Date(g.startDate).toLocaleDateString()}</p>
-      <p>📅 Woche ${stats.week}, Tag ${stats.day}</p>
-      <p>Status: ${g.status}</p>
-      <button class="action" onclick="viewGrow('${g.id}')">📂 Details</button>
-    </div>
-  `;
-}).join("");
-
-
-
-      } catch (err) {
-        console.error("Fehler beim Abrufen der Grows:", err);
-        document.getElementById("growCards").innerHTML = `<div class="no-grows">Fehler beim Laden der Grows.</div>`;
-      }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     async function loadUserGrows() {
       const user = JSON.parse(localStorage.getItem("user"));
@@ -376,6 +292,15 @@ container.innerHTML = grows.map(g => {
       document.getElementById("newGrowModal").style.display = "none";
     }
 
+        function openPlantModal() {
+      // TODO: newPlantModal einbinden
+      document.getElementById("newPlantModal").style.display = "block";
+    }
+
+    function closePlantModal() {
+      document.getElementById("newPlantModal").style.display = "none";
+    }
+
     document.getElementById("newGrowForm").addEventListener("submit", async function (e) {
   e.preventDefault();
 
@@ -404,6 +329,38 @@ container.innerHTML = grows.map(g => {
     location.reload();
   } else {
     alert("Fehler beim Anlegen des Grows.");
+  }
+});
+
+
+document.getElementById("newPlantForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const user = JSON.parse(localStorage.getItem("user"));
+  const name = document.getElementById("plantName").value;
+  const startDate = document.getElementById("startDate").value;
+  const strainId = document.getElementById("strainId").value;
+
+  if (!strainId) {
+    alert("Bitte wähle einen Strain aus der Liste aus.");
+    return;
+  }
+
+  const response = await fetch("/api/plants", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + localStorage.getItem("token")
+    },
+    body: JSON.stringify({ name, startDate, userId: user.id, strainId })
+  });
+
+  if (response.ok) {
+    alert("Pflanze erfolgreich gespeichert!");
+    closeGrowModal();
+    location.reload();
+  } else {
+    alert("Fehler beim Speichern der Pflanze.");
   }
 });
 
@@ -455,25 +412,64 @@ async function deleteGrow(id) {
 
 async function loadPlants() {
   const user = JSON.parse(localStorage.getItem("user"));
-  const response = await fetch(`/api/user/${user.id}/plants`);
-  const plants = await response.json();
+  const token = localStorage.getItem("token");
 
-  const container = document.getElementById("plant-list");
-  container.innerHTML = "";
+  if (!user || !token) {
+    console.warn("Kein Benutzer oder Token gefunden.");
+    return;
+  }
 
-  plants.forEach(plant => {
-    const card = document.createElement("div");
-    card.className = "plant-card";
-    card.innerHTML = `
-      <h3>${plant.name}</h3>
-      <p><strong>Strain:</strong> ${plant.strainName}</p>
-      <p><strong>Erstellt am:</strong> ${new Date(plant.createdAt).toLocaleDateString()}</p>
-      ${plant.notes ? `<p><em>${plant.notes}</em></p>` : ""}
-    `;
-    container.appendChild(card);
-  });
+  try {
+    const res = await fetch(`/api/user/${user.id}/plants`, {
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
+    });
+
+    const container = document.getElementById("plantCards");
+
+    if (!res.ok || !res.headers.get("content-type")?.includes("application/json")) {
+      container.innerHTML = `<div class="no-grows">Fehler beim Laden der Pflanzen.</div>`;
+      return;
+    }
+
+    const plants = await res.json();
+
+    if (plants.length === 0) {
+      container.innerHTML = `
+        <div class="no-grows">
+          Du hast aktuell keine registrierten Pflanzen.<br><br>
+          <button class="action" onclick="openPlantModal()">➕ Neue Pflanze hinzufügen</button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = plants.map(p => `
+      <div class="plant-card" data-id="${p.id}">
+        <h3>${p.name}</h3>
+        <p><strong>Strain:</strong> ${p.strainName}</p>
+        <p><strong>Erstellt am:</strong> ${new Date(p.createdAt).toLocaleDateString()}</p>
+        ${p.notes ? `<p><em>${p.notes}</em></p>` : ""}
+        <button class="action" onclick="deletePlant('${p.id}')">🗑️ Löschen</button>
+      </div>
+    `).join("");
+
+  } catch (err) {
+    console.error("Fehler beim Abrufen der Pflanzen:", err);
+    document.getElementById("plantCards").innerHTML = `<div class="no-grows">Fehler beim Laden der Pflanzen.</div>`;
+  }
 }
 
+async function deletePlant(id) {
+  const confirmDelete = confirm("Pflanze wirklich löschen?");
+  if (!confirmDelete) return;
+
+  await fetch(`/api/plants/${id}`, { method: "DELETE" });
+
+  const card = document.querySelector(`.plant-card[data-id='${id}']`);
+  if (card) card.remove();
+}
 
 
 async function loadSensorData() {
